@@ -20,4 +20,4 @@ pub use telemetry::{AudioTelemetry, TelemetryCollector, NUM_SPECTRUM_BANDS};
 pub use spatial_orbit::SpatialVocalOrbit;
 pub use dialogue::DialogueEnhancer;
 pub use profiles::SoundProfile;
-pub use noise_gate::AdaptiveNoiseGate;
+pub use noise_gate::{AdaptiveNoiseGate, AncMode};

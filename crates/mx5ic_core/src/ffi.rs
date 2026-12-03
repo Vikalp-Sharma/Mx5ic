@@ -1,6 +1,6 @@
 use std::sync::Arc;
+use crate::dsp::{AncMode, NUM_SPECTRUM_BANDS};
 use crate::pipeline::{EngineConfig, EngineControls, EnginePipeline};
-use crate::dsp::NUM_SPECTRUM_BANDS;
 
 pub struct Mx5icContext {
     pipeline: EnginePipeline,
@@ -49,6 +49,34 @@ pub extern "C" fn mx5ic_set_eq_band(ctx: *mut Mx5icContext, band: usize, gain_db
     if !ctx.is_null() {
         let context = unsafe { &mut *ctx };
         context.pipeline.set_eq_band(band, gain_db);
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn mx5ic_set_anc(ctx: *mut Mx5icContext, mode: u8, reduction_db: f32, de_hum: bool) {
+    if !ctx.is_null() {
+        let context = unsafe { &*ctx };
+        context.controls.set_anc_mode(AncMode::from_index(mode));
+        if reduction_db >= 0.0 {
+            context.controls.set_anc_reduction_db(reduction_db);
+        }
+        context.controls.set_de_hum(de_hum);
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn mx5ic_set_spatial_3d(ctx: *mut Mx5icContext, amount: f32, speed_hz: f32) {
+    if !ctx.is_null() {
+        let context = unsafe { &*ctx };
+        context.controls.set_spatial_3d(amount, speed_hz);
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn mx5ic_set_auto_ai(ctx: *mut Mx5icContext, enabled: bool) {
+    if !ctx.is_null() {
+        let context = unsafe { &*ctx };
+        context.controls.set_auto_adaptive(enabled);
     }
 }
 
@@ -102,13 +130,5 @@ pub extern "C" fn mx5ic_destroy(ctx: *mut Mx5icContext) {
         unsafe {
             let _ = Box::from_raw(ctx);
         }
-    }
-}
-
-#[no_mangle]
-pub extern "C" fn mx5ic_set_spatial_3d(ctx: *mut Mx5icContext, amount: f32, speed_hz: f32) {
-    if !ctx.is_null() {
-        let context = unsafe { &*ctx };
-        context.controls.set_spatial_3d(amount, speed_hz);
     }
 }

@@ -118,6 +118,15 @@ impl ModelSuiteManager {
             }
         }
 
+        // Check embedded Neural Reasoning Core checkpoint
+        let reasoner_path = dir.join("reasoning_core.pt");
+        if reasoner_path.exists() {
+            if let Ok(meta) = reasoner_path.metadata() {
+                total_size += meta.len();
+                loaded.push("reasoning_core.pt".to_string());
+            }
+        }
+
         if loaded.is_empty() {
             return None;
         }

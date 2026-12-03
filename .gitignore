@@ -1,0 +1,34 @@
+# Build artifacts
+target/
+*.o
+*.so
+*.dylib
+*.a
+*.ppm
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# IDE & OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+# Android build artifacts
+android/build/
+android/assets/
+android/*.keystore
+dist/portable/
+dist/*.idsig
+dist/*.deb
+dist/*.tar.gz
+dist/*.zip
+dist/*.apk
+models/checkpoints/*.pt
+models/exported/
+spikes/**/*.onnx*
+soak_test_report.json
+

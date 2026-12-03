@@ -105,7 +105,7 @@ dependencies = [
 
 [[package]]
 name = "mx5ic_core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "rtrb",
  "serde",
@@ -113,7 +113,7 @@ dependencies = [
 
 [[package]]
 name = "mx5ic_ui"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "gl",
  "glfw",

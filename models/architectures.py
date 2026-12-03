@@ -255,3 +255,33 @@ class Mx5icAudioConformer05B(nn.Module):
             "noise": noise_params,
             "genre": genre_logits,
         }
+
+
+# ==============================================================================
+# Model 7: Real-Time Embedded Neural Acoustic Reasoning Core (~8 KB, <5 us CPU)
+# ==============================================================================
+class AcousticReasoningCoreNet(nn.Module):
+    """
+    Distilled zero-allocation neural reasoning core trained directly on the
+    16-dimensional acoustic feature representation used by Rust & Android.
+    Outputs:
+      - 12 acoustic scene / genre logits
+      - 8-band parametric mastering EQ gains (dB in [-8, +8])
+      - 7 continuous control & ANC targets:
+        [vb_mix, vb_drive_norm, spatial_amt, spatial_speed_norm, crossfeed, dialogue, anc_strength]
+    """
+    def __init__(self, in_features=16, hidden_dim=64, num_genres=12):
+        super().__init__()
+        self.fc1 = nn.Linear(in_features, hidden_dim)
+        self.fc2 = nn.Linear(hidden_dim, hidden_dim)
+        self.genre_head = nn.Linear(hidden_dim, num_genres)
+        self.eq_head = nn.Linear(hidden_dim, 8)
+        self.ctrl_head = nn.Linear(hidden_dim, 7)
+
+    def forward(self, x):
+        h = F.gelu(self.fc1(x))
+        h = h + F.gelu(self.fc2(h))
+        genre_logits = self.genre_head(h)
+        eq_db = torch.tanh(self.eq_head(h)) * 8.0
+        ctrl = torch.sigmoid(self.ctrl_head(h))
+        return genre_logits, eq_db, ctrl

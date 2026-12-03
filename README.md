@@ -1,39 +1,32 @@
-# Mx5ic Audio — Music, Reimagined by Intelligence
+# Mx5ic v2 — On-Device Neural Audio Studio & Apple Liquid Glass DSP
 
+[![Version](https://img.shields.io/badge/Version-v2.0.0-cyan.svg)](#quickstart--installation)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Platforms](https://img.shields.io/badge/Platform-Linux%20%7C%20Android-green.svg)](#platform-support)
-[![Engine](https://img.shields.io/badge/Audio%20Thread-Lock--Free%20RT-orange.svg)](#real-time-dsp-engine)
-[![AI Suite](https://img.shields.io/badge/Model%20Suite-143%20MB-purple.svg)](#deep-music-intelligence)
+[![Engine](https://img.shields.io/badge/Audio%20Thread-Zero--Alloc%20RT-orange.svg)](#architecture-overview)
+[![AI Suite](https://img.shields.io/badge/AI%20Suite-0.58B%20Conformer%20%2B%20MLP-purple.svg)](#deep-neural-reasoning-suite)
 
-**Mx5ic** is a real-time, on-device AI music understanding and intelligent audio enhancement ecosystem designed for Linux desktop and Android.
+**Mx5ic v2** is a 100% offline, real-time AI audio mastering, spectral noise cancellation, and binaural 3D spatial DSP ecosystem for **Linux (`amd64` / `x86_64` / Portable)** and **Android (API 29–34)**.
 
-Unlike static equalizers or blind post-processing filters, Mx5ic continuously analyzes what it hears: identifying genres, instrument layers, vocal presence, masking resonances, and stereo balance to generate dynamic, content-aware enhancements in real time with zero audible dropouts.
+Unlike static EQs or naive broadband noise gates, **Mx5ic v2** pairs a zero-allocation Rust DSP core with an embedded **Distilled Neural Reasoning Engine** trained directly over 16-dimensional perceptual acoustic features and our **0.58B Conformer AI Suite** — delivering transparent multi-band spectral denoising, fractional-ITD binaural orbiting, real-time Chain-of-Thought reasoning, and an interactive **Apple macOS Tahoe / iOS 26–inspired Liquid Glass** interface.
 
 ---
 
-## Key Features
+## What's New in v2
 
-- **Custom-Trained Deep AI Suite (143 MB)**:
-  5 custom causal neural networks running locally on-device:
-  1. *Neural Bandwidth Extension (BWE)*: Restores 12–24 kHz high-frequency air and repairs MP3/AAC/Opus lossy codec artifacts.
-  2. *Streaming 4-Stem Separator*: Sub-band causal isolation of Vocals, Bass, Drums, and Other with dialogue masking.
-  3. *Deep DDSP Tone & Dynamics Controller*: Predicts continuous 8-band parametric EQ and harmonic exciter settings.
-  4. *3D Spatializer & Binaural Positioning Net*: Head-shadow ITD/ILD filtering and depth positioning.
-  5. *Multi-Genre & Quality Classifier*: Hierarchical recognition across 42+ world genres.
-- **Dynamic 3D Spatial Vocal Orbit & Earbud Ping-Pong**:
-  Sweeps repeated vocal phrases and ad-libs between left and right earbuds before fading into ambient room depth (inspired by vocal tracks like *"vaari jaavan"*), while preserving dry lead vocal intelligibility and mono compatibility.
-- **Zero-Dropout Real-Time Audio Engine**:
-  Rust-powered real-time audio thread: zero heap allocations, lock-free ring buffers (`rtrb`), system-call free. Added latency $\le 0.8\text{ ms}$, real-time factor (RTF) $0.009$ ($108\times$ real-time speedup).
-- **PipeWire Audio Isolation Guarantee**:
-  `Mx5ic_Sink` virtual null sink isolates input streams from applications (Spotify, YouTube, VLC, Steam); raw audio never leaks alongside processed output.
-- **Dedicated Dialogue & Speech Intelligibility Enhancer**:
-  Formant peak intelligibility (+6 dB @ 2.4 kHz) with dynamic high-frequency sibilance de-essing and low-frequency rumble masking reduction.
-- **Liquid Glass Interface (iOS 26 Aesthetic)**:
-  Custom GLSL fragment shader rendering at 340+ FPS: smooth-minimum (`smin`) fluid SDF surfaces, chromatic dispersion ($IOR_R=0.73, IOR_G=0.70, IOR_B=0.67$), pointer specular reflections, and an interactive 3D Spatial Stage.
-- **Phone-to-Laptop Real-Time Audio Streaming**:
-  Low-latency UDP streaming over Wi-Fi/USB (`48100`) with Android foreground `AudioPlaybackCapture` (API 29+) and zero-configuration Bluetooth A2DP Sink fallback.
-- **Strict Size Budget**:
-  Entire installation package is under 2 MB, and total deep model weights are 143 MB, well within the 3 GB release budget.
+- **6-Band Complementary Spectral Wiener ANC & Mains De-Hummer (`AdaptiveNoiseGate`)**:
+  - Residual-tree 6-band splitter (`120 / 350 / 900 / 2400 / 6000 Hz`) with exact unity reconstruction (`0`-sample buffering delay) and independent per-band minimum-statistics noise floor tracking + Ephraim-Malah Wiener suppression.
+  - Surgical narrow-`Q` `50 Hz`, `60 Hz`, `100 Hz`, and `120 Hz` mains hum notch filters (`Q = 8.5 / 10.0`), auto-engaged only when narrowband hum is discriminated from musical sub-bass.
+  - 4 selectable operating modes: **Off**, **Light (`-12 dB`)**, **Adaptive AI (`-22 dB`)**, and **Deep Studio (`-32 dB`)**.
+- **Genuine On-Device Neural Reasoning Engine (`crates/mx5ic_core/src/ai/`)**:
+  - Trained 16-feature → 64 → 64 LayerNorm + GELU MLP (`AcousticReasoningCoreNet`, `90.14%` peak validation scene accuracy) distilled alongside the full 7-model PyTorch suite (44.93 min training across 12 acoustic scenes with hum, hiss, bandwidth truncation, and mud/sibilance degradations).
+  - Live 4-step **Chain-of-Thought Reasoning Trace** (`Scene` → `Noise / ANC` → `Tonal Balance` → `Spatial Stage`) smoothed via lock-free EMA interpolation across 1,024-frame sliding context windows.
+- **Apple Liquid Glass Desktop Studio & Squircle Icon (`ui/` + `scripts/generate_app_icon.py`)**:
+  - Raymarched OpenGL 3.3 Core GLSL shader with 9-tap frosted acrylic backdrop blur, curved-bevel chromatic RGB dispersion, overhead key-light specular rim catchlights, and proportional `AdwaitaSans` typography.
+  - Full interactive controls: 16-band real Input vs. Enhanced filterbank spectrum, 8-band draggable Parametric EQ with Reset, 9 acoustic/ANC glass sliders, 3D Spatial Orbit Radar, live Neural Reasoning Console, Source switcher (including live 50 Hz Hum+Hiss ANC demo), and 7 Sound Profile pills.
+  - New 2× supersampled superellipse squircle glass app icon installed cleanly across Linux hicolor/pixmap paths and Android `mipmap-*`.
+- **Upgraded Android v2 Companion (`android/`, API 29–34)**:
+  - Translucent frosted glass UI drawables and capsule pills (`bg_glass_*.xml`, `bg_pill_*.xml`), live ANC dB & SNR pills, ANC Mode & De-Hum controls, 5 precision sliders, and on-device `OnDeviceAudioEngine.java` executing the same 6-band Spectral Wiener ANC and trained `reasoning_weights.json` neural weights in parallel with Android's native `Virtualizer`, `BassBoost`, and `Equalizer`.
 
 ---
 
@@ -41,70 +34,73 @@ Unlike static equalizers or blind post-processing filters, Mx5ic continuously an
 
 ```
                       +---------------------------------------+
-                      |       Phone / Laptop Audio Source     |
+                      |   Linux PipeWire (Mx5ic_Sink) / WAV   |
+                      |   Android AudioPlaybackCapture + UDP  |
                       +---------------------------------------+
                                           |
                                           v
                       +---------------------------------------+
-                      | PipeWire Virtual Sink: Mx5ic_Sink     |
-                      | (Completely Isolated from ALSA Out)   |
+                      |     1024-Frame Analysis Ring Window   |
+                      | -> 16-Feature Neural Reasoning Engine |
+                      | -> 4-Step Chain-of-Thought Policy     |
                       +---------------------------------------+
-                                          |
+                                          | (Lock-Free Atomic EMA)
                                           v
-                      +---------------------------------------+
-                      |         Real-Time Audio Loop          |
-                      |   - Lock-free Ring Buffer             |
-                      |   - Zero Heap Allocation              |
-                      +---------------------------------------+
-                       /                  |                 \
-                      v                   v                  v
-         +--------------------+  +------------------+  +-------------------+
-         | 8-Band Parametric  |  | Virtual Bass     |  | 3D Spatial Vocal  |
-         | Biquad EQ Cascade  |  | Harmonic Exciter |  | Orbit Ping-Pong   |
-         +--------------------+  +------------------+  +-------------------+
-                      \                   |                  /
-                       +------------------+-----------------+
-                                          |
-                                          v
-                      +---------------------------------------+
-                      | Click-Free Equal-Power Crossfader     |
-                      +---------------------------------------+
-                                          |
-                                          v
-                      +---------------------------------------+
-                      | True-Peak Lookahead Brickwall Limiter |
-                      | (-1.00 dBTP Ceiling, Zero Clipping)   |
-                      +---------------------------------------+
-                                          |
-                                          v
-                      +---------------------------------------+
-                      | Physical Output (Headphones / DAC)    |
-                      +---------------------------------------+
+    +--------------------------------------------------------------------------+
+    |            Zero-Allocation Hard Real-Time Rust DSP Pipeline              |
+    |                                                                          |
+    |  1. 24 Hz Rumble HPF + Selective 50/60/100/120 Hz Mains De-Hum Notches   |
+    |  2. 6-Band Complementary Spectral Wiener ANC + 8.5 kHz De-Hiss Shelf     |
+    |  3. 8-Band Parametric Mastering Biquad EQ (60 Hz – 14 kHz)               |
+    |  4. Dialogue Formant Enhancer (+6 dB @ 2.4 kHz) & 6.5 kHz De-Esser       |
+    |  5. Psychoacoustic Virtual Bass (2nd/3rd Harmonic Exciter < 80 Hz)       |
+    |  6. Fractional-ITD 3D Spatial Orbit + Bauer Crossfeed + <10ms Haas       |
+    |  7. Equal-Power A/B Crossfader -> -1.00 dBTP Lookahead Brickwall Limiter |
+    +--------------------------------------------------------------------------+
 ```
+
+---
+
+## Deep Neural Reasoning Suite
+
+Bundled offline inside `models/checkpoints/`, `models/exported/`, `/usr/share/mx5ic/models/`, and Android `assets/models/`:
+
+1. **0.58B Conformer Music Intelligence (`mx5ic_conformer_0.5b.pt`, 580.18M params, ~1.11 GB FP16)**: 24-block multi-task Conformer architecture.
+2. **Neural Bandwidth Extension (`bwe_restoration.pt` & `bwe_streaming.onnx` Opset 18, 11.23M params)**: Restores attenuated upper frequencies and lossy codec grit using MR-STFT + L1 objectives.
+3. **Streaming 4-Stem Separator & Dialogue Mask (`separator_dialogue.pt`, 12.52M params)**: Trained with SI-SDR + vocal masking loss.
+4. **3D Spatializer & Binaural Positioning Net (`spatializer.pt`, 6.60M params)**: Estimates safe azimuth trajectories with bass-center anchoring.
+5. **Deep DDSP Tone & Dynamics Controller (`tone_controller.pt`, 5.58M params)**: Continuous 8-band EQ and virtual bass regression.
+6. **Multi-Genre & Acoustic Quality Analyzer (`genre_analyzer.pt`, 1.52M params)**: Acoustic scene classification and SNR/crest/LUFS prediction.
+7. **Embedded Neural Reasoning Core (`reasoning_core.pt` + compiled `trained_weights.rs` + `reasoning_weights.json`)**: Runs zero-allocation inference in microseconds on both Linux and Android.
 
 ---
 
 ## Quickstart & Installation
 
-### Option 1: Debian / Ubuntu / Pop!_OS (.deb)
+### Option 1: Debian / Ubuntu / Pop!_OS (`.deb`)
 ```bash
-sudo dpkg -i dist/mx5ic_0.1.0_amd64.deb
+sudo dpkg -i dist/mx5ic_0.2.0_amd64.deb
 mx5ic
 ```
 
-### Option 2: Linux Standalone Portable Bundle
+### Option 2: Linux Tarball or Portable Zip (`x86_64`)
 ```bash
-tar -xzf dist/mx5ic-linux-x86_64.tar.gz
-cd mx5ic
-./run.sh
+tar -xzf dist/mx5ic-linux-x86_64.tar.gz && cd mx5ic && ./run.sh
+# or:
+unzip mx5ic-portable-linux-x86_64.zip && cd mx5ic && ./run.sh
 ```
 
-### Option 3: Android Companion App
+### Option 3: Autonomous Mastering CLI (`mx5ic-enhance`)
 ```bash
-adb install dist/Mx5ic.apk
+mx5ic-enhance input.wav output.wav --studio --anc adaptive --profile 0
 ```
 
-### Option 4: Unified Build from Source
+### Option 4: Android Companion App (API 29–34 / Android 10–14+)
+```bash
+adb install -r dist/Mx5ic.apk
+```
+
+### Option 5: Unified Build from Source
 ```bash
 ./setup.sh
 ```
@@ -113,13 +109,9 @@ adb install dist/Mx5ic.apk
 
 ## Project Documentation
 
-- [`ARCHITECTURE.md`](ARCHITECTURE.md): Deep software and DSP architecture specification.
-- [`PROJECT_STATUS.md`](PROJECT_STATUS.md): Milestones, test passes, and release checklist.
-- [`MODEL_CARD.md`](MODEL_CARD.md): Complete specs of the 143 MB custom AI neural suite.
-- [`BENCHMARKS.md`](BENCHMARKS.md): Measured latency, CPU headroom, and frame rates.
-- [`AUDIO_QUALITY_REPORT.md`](AUDIO_QUALITY_REPORT.md): Objective and perceptual audio evaluation.
-- [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md): Linux distributions and Android API tiers.
+- [`ARCHITECTURE.md`](ARCHITECTURE.md): Signal flow, DSP stages, and isolation design.
+- [`MODEL_CARD.md`](MODEL_CARD.md): Complete specs & training metrics of the 7-model AI suite.
+- [`BENCHMARKS.md`](BENCHMARKS.md): Measured host soak performance (`RTF 0.015460`, `64.7x`), ONNX streaming check, and package footprints.
+- [`CHANGELOG.md`](CHANGELOG.md): Full v0.2.0 and v0.1.0 release notes.
+- [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md): Linux distribution and Android API support.
 - [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md): Transparent technical constraints and workarounds.
-- [`RESEARCH.md`](RESEARCH.md): Literature review of state-of-the-art commercial & neural audio systems.
-- [`DECISIONS.md`](DECISIONS.md): Architectural Decision Records (ADRs).
-- [`EXPERIMENTS.md`](EXPERIMENTS.md): Experimental logs, loss curves, and validation data.

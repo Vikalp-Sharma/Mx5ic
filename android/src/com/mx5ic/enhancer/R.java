@@ -10,38 +10,55 @@ package com.mx5ic.enhancer;
 public final class R {
   public static final class color {
     public static final int active_green=0x7f010000;
-    public static final int bg_obsidian=0x7f010001;
-    public static final int electric_blue=0x7f010002;
-    public static final int glass_border=0x7f010003;
-    public static final int glass_cyan=0x7f010004;
-    public static final int glass_surface=0x7f010005;
-    public static final int glass_violet=0x7f010006;
-    public static final int neon_blue=0x7f010007;
-    public static final int text_primary=0x7f010008;
-    public static final int text_secondary=0x7f010009;
+    public static final int amber_warn=0x7f010001;
+    public static final int bg_obsidian=0x7f010002;
+    public static final int electric_blue=0x7f010003;
+    public static final int glass_border=0x7f010004;
+    public static final int glass_cyan=0x7f010005;
+    public static final int glass_surface=0x7f010006;
+    public static final int glass_violet=0x7f010007;
+    public static final int neon_blue=0x7f010008;
+    public static final int text_primary=0x7f010009;
+    public static final int text_secondary=0x7f01000a;
   }
   public static final class drawable {
-    public static final int ic_launcher=0x7f020000;
+    public static final int bg_aurora_screen=0x7f020000;
+    public static final int bg_glass_card=0x7f020001;
+    public static final int bg_glass_hero=0x7f020002;
+    public static final int bg_pill_amber=0x7f020003;
+    public static final int bg_pill_blue=0x7f020004;
+    public static final int bg_pill_crimson=0x7f020005;
+    public static final int bg_pill_emerald=0x7f020006;
+    public static final int bg_pill_slate=0x7f020007;
+    public static final int ic_launcher=0x7f020008;
   }
   public static final class id {
     public static final int badgeAiActive=0x7f030000;
     public static final int btnProfile=0x7f030001;
     public static final int btnToggleAutonomous=0x7f030002;
-    public static final int btnToggleManual=0x7f030003;
-    public static final int btnToggleNoiseCancellation=0x7f030004;
-    public static final int btnToggleStream=0x7f030005;
-    public static final int labelBass=0x7f030006;
-    public static final int labelDialogue=0x7f030007;
-    public static final int labelSpatial=0x7f030008;
-    public static final int layoutManualControls=0x7f030009;
-    public static final int seekBass=0x7f03000a;
-    public static final int seekDialogue=0x7f03000b;
-    public static final int seekSpatial=0x7f03000c;
-    public static final int textAiDecision=0x7f03000d;
-    public static final int textAiGenre=0x7f03000e;
-    public static final int textAiSuiteDetails=0x7f03000f;
-    public static final int textAiSuiteHeader=0x7f030010;
-    public static final int textStatus=0x7f030011;
+    public static final int btnToggleDeHum=0x7f030003;
+    public static final int btnToggleManual=0x7f030004;
+    public static final int btnToggleNoiseCancellation=0x7f030005;
+    public static final int btnToggleStream=0x7f030006;
+    public static final int labelAncDepth=0x7f030007;
+    public static final int labelBass=0x7f030008;
+    public static final int labelCrossfeed=0x7f030009;
+    public static final int labelDialogue=0x7f03000a;
+    public static final int labelSpatial=0x7f03000b;
+    public static final int layoutManualControls=0x7f03000c;
+    public static final int seekAncDepth=0x7f03000d;
+    public static final int seekBass=0x7f03000e;
+    public static final int seekCrossfeed=0x7f03000f;
+    public static final int seekDialogue=0x7f030010;
+    public static final int seekSpatial=0x7f030011;
+    public static final int textAiDecision=0x7f030012;
+    public static final int textAiGenre=0x7f030013;
+    public static final int textAiReasoningDetail=0x7f030014;
+    public static final int textAiSuiteDetails=0x7f030015;
+    public static final int textAiSuiteHeader=0x7f030016;
+    public static final int textAncTelemetry=0x7f030017;
+    public static final int textSnrTelemetry=0x7f030018;
+    public static final int textStatus=0x7f030019;
   }
   public static final class layout {
     public static final int activity_main=0x7f040000;

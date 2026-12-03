@@ -89,4 +89,12 @@ impl ParametricEq {
             self.bands_r[i].reset();
         }
     }
+
+    pub fn band_gains(&self) -> [f32; NUM_BANDS] {
+        let mut out = [0.0f32; NUM_BANDS];
+        for (i, cfg) in self.configs.iter().enumerate() {
+            out[i] = cfg.gain_db;
+        }
+        out
+    }
 }

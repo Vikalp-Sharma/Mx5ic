@@ -116,19 +116,22 @@ mkdir -p /tmp/mx5ic_deb/usr/share/mx5ic/shaders
 mkdir -p /tmp/mx5ic_deb/usr/share/mx5ic/models
 mkdir -p /tmp/mx5ic_deb/usr/share/applications
 mkdir -p /tmp/mx5ic_deb/usr/share/pixmaps
+mkdir -p /tmp/mx5ic_deb/usr/share/icons/hicolor/512x512/apps
+mkdir -p /tmp/mx5ic_deb/usr/share/icons/hicolor/256x256/apps
+mkdir -p /tmp/mx5ic_deb/usr/share/icons/hicolor/128x128/apps
 
-cat << 'DEB_EOF' > /tmp/mx5ic_deb/DEBIAN/control
+    cat << 'DEB_EOF' > /tmp/mx5ic_deb/DEBIAN/control
 Package: mx5ic
-Version: 0.1.0
+Version: 0.2.0
 Section: sound
 Priority: optional
 Architecture: amd64
-Maintainer: Mx5ic Project <dev@mx5ic.local>
+Maintainer: Mx5ic Project <m4xcyan@gmail.com>
 Depends: libpipewire-0.3-0 | pipewire, libasound2, libgl1, libglfw3
-Description: Mx5ic Real-time AI Music Enhancer with Liquid Glass UI
+Description: Mx5ic v2 Real-Time AI Audio Enhancer & Spectral ANC
  Advanced on-device real-time neural audio enhancer featuring
- bundled 0.58B Conformer AI Suite (>500 MB), dynamic 3D spatial vocal orbit,
- psychoacoustic virtual bass, and a zero-dropout PipeWire audio pipeline.
+ bundled 0.58B Conformer + Neural Reasoning Suite, 6-band Complementary Spectral
+ Wiener ANC + De-Hummer, fractional-ITD 3D spatial orbit, and Apple Liquid Glass UI.
 DEB_EOF
 
 cat << 'DEB_LAUNCHER' > /tmp/mx5ic_deb/usr/bin/mx5ic
@@ -161,6 +164,13 @@ cp target/release/libmx5ic_core.so /tmp/mx5ic_deb/usr/lib/libmx5ic_core.so
 cp ui/src/shaders/liquid_glass.frag /tmp/mx5ic_deb/usr/share/mx5ic/shaders/
 if [ -f dist/mx5ic_icon.png ]; then
     cp dist/mx5ic_icon.png /tmp/mx5ic_deb/usr/share/pixmaps/mx5ic.png
+    cp dist/mx5ic_icon.png /tmp/mx5ic_deb/usr/share/icons/hicolor/256x256/apps/mx5ic.png
+fi
+if [ -f dist/mx5ic_icon_512.png ]; then
+    cp dist/mx5ic_icon_512.png /tmp/mx5ic_deb/usr/share/icons/hicolor/512x512/apps/mx5ic.png
+fi
+if [ -f dist/mx5ic_icon_128.png ]; then
+    cp dist/mx5ic_icon_128.png /tmp/mx5ic_deb/usr/share/icons/hicolor/128x128/apps/mx5ic.png
 fi
 
 # Bundle 0.58B Conformer (>500 MB) Deep AI Model Suite into Debian package
@@ -181,8 +191,8 @@ chmod 0644 /tmp/mx5ic_deb/usr/share/applications/*
 chmod 0644 /tmp/mx5ic_deb/usr/share/pixmaps/*
 chmod 0644 /tmp/mx5ic_deb/usr/share/mx5ic/models/*
 
-dpkg-deb --build --root-owner-group /tmp/mx5ic_deb /tmp/mx5ic_0.1.0_amd64.deb
-cp /tmp/mx5ic_0.1.0_amd64.deb dist/mx5ic_0.1.0_amd64.deb
+dpkg-deb --build --root-owner-group /tmp/mx5ic_deb /tmp/mx5ic_0.2.0_amd64.deb
+cp /tmp/mx5ic_0.2.0_amd64.deb dist/mx5ic_0.2.0_amd64.deb
 
 # 4. Build & Sign Android APK (if SDK tools exist)
 SDK_TOOLS="/home/kairo/.build-tools/android-sdk/build-tools/34.0.0"
@@ -208,7 +218,7 @@ if [ -f "$SDK_TOOLS/aapt2" ] && [ -f "$PLATFORM_JAR" ]; then
         -I $PLATFORM_JAR \
         --manifest android/AndroidManifest.xml \
         -A android/assets \
-        -0 pt -0 onnx -0 data \
+        -0 pt -0 onnx -0 data -0 json \
         -o android/build/base.apk \
         --java android/src \
         --auto-add-overlay \
@@ -243,7 +253,7 @@ fi
 
 echo "========================================================"
 echo "    Build & Packaging Complete! Artifacts in dist/     "
-echo "  - Linux Debian: dist/mx5ic_0.1.0_amd64.deb           "
+echo "  - Linux Debian: dist/mx5ic_0.2.0_amd64.deb           "
 echo "  - Linux Portable: dist/mx5ic-linux-x86_64.tar.gz     "
 echo "  - Android App: dist/Mx5ic.apk                       "
 echo "========================================================"

@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_obsidian"
+    android:background="@drawable/bg_aurora_screen"
     android:fillViewport="true">
 
     <LinearLayout
@@ -10,44 +10,44 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="center_horizontal"
-        android:padding="24dp">
+        android:padding="20dp">
 
-        <!-- App Icon and Header -->
+        <!-- App Header with Squircle Liquid Glass Icon -->
         <ImageView
-            android:layout_width="72dp"
-            android:layout_height="72dp"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
             android:src="@drawable/ic_launcher"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="10dp"
             android:contentDescription="Mx5ic Icon" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/title_enhancer"
-            android:textColor="@color/glass_cyan"
+            android:textColor="@color/text_primary"
             android:textSize="26sp"
             android:textStyle="bold"
-            android:layout_marginTop="12dp" />
+            android:layout_marginTop="10dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/subtitle_enhancer"
             android:textColor="@color/text_secondary"
-            android:textSize="13sp"
-            android:layout_marginTop="4dp" />
+            android:textSize="12sp"
+            android:layout_marginTop="3dp" />
 
-        <!-- Master Power Activation Button -->
+        <!-- Primary Master Power Pill -->
         <Button
             android:id="@+id/btnToggleStream"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="56dp"
             android:text="@string/btn_start"
-            android:textSize="15sp"
+            android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF"
-            android:background="#2563EB"
-            android:layout_marginTop="24dp" />
+            android:background="@drawable/bg_pill_blue"
+            android:layout_marginTop="18dp" />
 
         <TextView
             android:id="@+id/textStatus"
@@ -55,17 +55,53 @@
             android:layout_height="wrap_content"
             android:text="@string/status_idle"
             android:textColor="@color/text_secondary"
-            android:textSize="13sp"
-            android:layout_marginTop="10dp" />
+            android:textSize="12sp"
+            android:layout_marginTop="8dp" />
 
-        <!-- AUTONOMOUS AI MASTERING CONSOLE (The Hero Card) -->
+        <!-- Telemetry Row: Live ANC dB & SNR dB Glass Badges -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="14dp">
+
+            <TextView
+                android:id="@+id/textAncTelemetry"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="ANC: -0.0 dB"
+                android:textColor="#34D399"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:padding="10dp"
+                android:background="@drawable/bg_pill_emerald"
+                android:layout_marginRight="6dp" />
+
+            <TextView
+                android:id="@+id/textSnrTelemetry"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="SNR: 40.0 dB"
+                android:textColor="#38BDF8"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:padding="10dp"
+                android:background="@drawable/bg_pill_blue"
+                android:layout_marginLeft="6dp" />
+        </LinearLayout>
+
+        <!-- NEURAL AI REASONING CONSOLE (Hero Frosted Card) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@color/glass_surface"
-            android:padding="20dp"
-            android:layout_marginTop="20dp">
+            android:background="@drawable/bg_glass_hero"
+            android:padding="18dp"
+            android:layout_marginTop="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -77,67 +113,66 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="✨ AUTONOMOUS AI MASTERING"
+                    android:text="NEURAL REASONING ENGINE"
                     android:textColor="@color/glass_cyan"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/badgeAiActive"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="100% AUTO"
+                    android:text="AUTO AI"
                     android:textSize="10sp"
-                    android:textColor="#FFFFFF"
+                    android:textColor="#34D399"
                     android:textStyle="bold"
-                    android:paddingLeft="8dp"
-                    android:paddingRight="8dp"
-                    android:paddingTop="3dp"
-                    android:paddingBottom="3dp"
-                    android:background="#059669" />
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:background="@drawable/bg_pill_emerald" />
             </LinearLayout>
 
-            <!-- Live AI Acoustic Detection Readout -->
             <TextView
                 android:id="@+id/textAiGenre"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🎯 Acoustic Intelligence: Ready to Analyze"
+                android:text="Scene: Ready to Analyze Stream"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                android:layout_marginTop="14dp" />
+                android:layout_marginTop="12dp" />
 
             <TextView
                 android:id="@+id/textAiDecision"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="AI Action: Auto-steering 3D Spatial Vocal Orbit &amp; Bass"
+                android:text="Reasoning: Awaiting real-time audio buffer..."
                 android:textColor="@color/neon_blue"
-                android:textSize="13sp"
+                android:textSize="12sp"
                 android:layout_marginTop="6dp" />
 
             <TextView
+                android:id="@+id/textAiReasoningDetail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="The 0.58B Conformer AI analyzes track acoustics and automatically steers the optimal mastering settings in real time without manual slider clutter."
+                android:text="Stage: Binaural Fractional ITD + 6-Band Complementary Spectral Wiener ANC ready."
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp"
-                android:layout_marginTop="10dp" />
+                android:layout_marginTop="6dp" />
 
-            <!-- Toggle Autonomous Mode Button -->
+            <!-- Pill Action Controls -->
             <Button
                 android:id="@+id/btnToggleAutonomous"
                 android:layout_width="match_parent"
                 android:layout_height="44dp"
-                android:text="AUTONOMOUS AI MODE: ACTIVE"
+                android:text="AUTO AI MASTERING: ACTIVE"
                 android:textColor="#FFFFFF"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                android:background="#0D9488"
+                android:background="@drawable/bg_pill_blue"
                 android:layout_marginTop="14dp" />
 
-            <!-- 3D Spatial Surround Mode Selector Button -->
             <Button
                 android:id="@+id/btnProfile"
                 android:layout_width="match_parent"
@@ -146,78 +181,126 @@
                 android:textColor="#FFFFFF"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                android:background="#1E293B"
+                android:background="@drawable/bg_pill_slate"
                 android:layout_marginTop="8dp" />
 
-            <!-- Adaptive Noise Cancellation Toggle Button -->
-            <Button
-                android:id="@+id/btnToggleNoiseCancellation"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:text="🛡 Noise Cancellation: ACTIVE (-18 dB)"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                android:background="#059669"
-                android:layout_marginTop="8dp" />
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
 
-            <!-- Optional manual toggle button -->
+                <Button
+                    android:id="@+id/btnToggleNoiseCancellation"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1.35"
+                    android:text="ANC: Adaptive (-22 dB)"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_pill_emerald"
+                    android:layout_marginRight="6dp" />
+
+                <Button
+                    android:id="@+id/btnToggleDeHum"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="De-Hum: AUTO"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_pill_slate"
+                    android:layout_marginLeft="6dp" />
+            </LinearLayout>
+
             <Button
                 android:id="@+id/btnToggleManual"
                 android:layout_width="match_parent"
-                android:layout_height="38dp"
-                android:text="⚙ Show Manual Overrides (Optional)"
-                android:textColor="@color/text_secondary"
+                android:layout_height="40dp"
+                android:text="Acoustic Fine-Tuning Controls"
+                android:textColor="@color/text_primary"
                 android:textSize="11sp"
-                android:background="#0F172A"
+                android:background="@drawable/bg_pill_slate"
                 android:layout_marginTop="8dp" />
         </LinearLayout>
 
-        <!-- Optional Collapsible Manual Controls Card -->
+        <!-- PRECISION ACOUSTIC SLIDERS CARD -->
         <LinearLayout
             android:id="@+id/layoutManualControls"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@color/glass_surface"
-            android:padding="16dp"
+            android:background="@drawable/bg_glass_card"
+            android:padding="18dp"
             android:visibility="gone"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="14dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="MANUAL OVERRIDE ADJUSTMENTS"
+                android:text="PRECISION ACOUSTICS &amp; ANC"
                 android:textColor="@color/neon_blue"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="14dp" />
+                android:layout_marginBottom="12dp" />
 
-            <!-- 3D Spatial Vocal Orbit Slider -->
+            <TextView
+                android:id="@+id/labelAncDepth"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Spectral ANC Suppression: -22 dB"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp" />
+
+            <SeekBar
+                android:id="@+id/seekAncDepth"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="38"
+                android:progress="22"
+                android:layout_marginBottom="12dp" />
+
             <TextView
                 android:id="@+id/labelSpatial"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="3D Spatial Vocal Orbit: 60%"
+                android:text="3D Spatial Vocal Orbit: 65%"
                 android:textColor="@color/text_primary"
-                android:textSize="13sp" />
+                android:textSize="12sp" />
 
             <SeekBar
                 android:id="@+id/seekSpatial"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:max="100"
-                android:progress="60"
-                android:layout_marginBottom="14dp" />
+                android:progress="65"
+                android:layout_marginBottom="12dp" />
 
-            <!-- Virtual Bass Slider -->
+            <TextView
+                android:id="@+id/labelCrossfeed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Binaural Crossfeed: 35%"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp" />
+
+            <SeekBar
+                android:id="@+id/seekCrossfeed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="100"
+                android:progress="35"
+                android:layout_marginBottom="12dp" />
+
             <TextView
                 android:id="@+id/labelBass"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Psychoacoustic Virtual Bass: 45%"
                 android:textColor="@color/text_primary"
-                android:textSize="13sp" />
+                android:textSize="12sp" />
 
             <SeekBar
                 android:id="@+id/seekBass"
@@ -225,16 +308,15 @@
                 android:layout_height="wrap_content"
                 android:max="100"
                 android:progress="45"
-                android:layout_marginBottom="14dp" />
+                android:layout_marginBottom="12dp" />
 
-            <!-- Dialogue Intelligibility Slider -->
             <TextView
                 android:id="@+id/labelDialogue"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Dialogue &amp; Vocal Clarity: 40%"
+                android:text="Dialogue Clarity &amp; De-Ess: 40%"
                 android:textColor="@color/text_primary"
-                android:textSize="13sp" />
+                android:textSize="12sp" />
 
             <SeekBar
                 android:id="@+id/seekDialogue"
@@ -242,46 +324,46 @@
                 android:layout_height="wrap_content"
                 android:max="100"
                 android:progress="40"
-                android:layout_marginBottom="6dp" />
+                android:layout_marginBottom="4dp" />
         </LinearLayout>
 
-        <!-- Embedded AI Suite Status Card -->
+        <!-- Embedded Neural Model Suite Status Card -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@color/glass_surface"
+            android:background="@drawable/bg_glass_card"
             android:padding="16dp"
-            android:layout_marginTop="16dp">
+            android:layout_marginTop="14dp">
 
             <TextView
                 android:id="@+id/textAiSuiteHeader"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="✨ Embedded AI Suite: 142.98 MB"
+                android:text="0.58B Conformer + Neural Reasoning Suite"
                 android:textColor="@color/glass_cyan"
-                android:textSize="14sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/textAiSuiteDetails"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="5 Neural Networks Embedded On-Device (BWE, Separator, DDSP, Spatializer, Genre Analyzer)"
+                android:text="100% On-Device | Zero Cloud | Spectral Wiener ANC + Binaural ITD"
                 android:textColor="@color/text_secondary"
                 android:textSize="11sp"
                 android:layout_marginTop="4dp" />
         </LinearLayout>
 
-        <!-- Informational Footer -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="[100% On-Device] Mx5ic captures internal music playback, runs real-time AI spatial DSP on this phone, and outputs directly to your earbuds/headphones with zero audible dropouts."
+            android:text="Mx5ic v2 runs completely offline via in-place AudioFlinger DSP and on-device neural reasoning."
             android:textColor="#64748B"
             android:textSize="11sp"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="24dp" />
+            android:gravity="center"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp" />
 
     </LinearLayout>
 </ScrollView>

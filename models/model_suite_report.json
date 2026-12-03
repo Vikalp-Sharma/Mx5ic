@@ -1,4 +1,7 @@
 {
+  "version": "2.0.0",
+  "training_duration_sec": 2695.6,
+  "training_duration_min": 44.93,
   "models": [
     {
       "name": "Neural Bandwidth Extension (BWE)",
@@ -35,6 +38,12 @@
       "file": "mx5ic_conformer_0.5b.pt",
       "size_mb": 1106.77,
       "params": 580181072
+    },
+    {
+      "name": "Embedded Neural Reasoning Core",
+      "file": "reasoning_core.pt",
+      "size_mb": 0.031,
+      "params": 7003
     }
   ],
   "total_suite_size_mb": 1249.75,
@@ -42,28 +51,47 @@
   "conformer_05b_params_billion": 0.58,
   "target_met": true,
   "training_metrics": {
+    "reasoning_core": {
+      "steps": 13045,
+      "elapsed_sec": 237.6,
+      "val_genre_acc": 0.9014,
+      "params": 7003
+    },
     "bwe": {
-      "final_loss": 1.1774495840072632,
+      "final_loss": 1.1078,
+      "val_snr_gain_db": -2.01,
+      "steps": 43,
+      "elapsed_sec": 379.6,
       "params": 11231922
     },
     "separator": {
-      "final_loss": 1.02516770362854,
+      "final_loss": 0.4005,
+      "steps": 55,
+      "elapsed_sec": 368.7,
       "params": 12515530
     },
     "ddsp": {
-      "final_loss": 1.3993849754333496,
+      "final_loss": 0.3701,
+      "steps": 178,
+      "elapsed_sec": 238.6,
       "params": 5580978
     },
     "spatializer": {
-      "final_loss": 0.17661617696285248,
+      "final_loss": 0.0906,
+      "steps": 77,
+      "elapsed_sec": 218.8,
       "params": 6604928
     },
     "genre": {
-      "final_loss": 3.9210524559020996,
+      "final_loss": 2.6676,
+      "steps": 25,
+      "elapsed_sec": 713.6,
       "params": 1515917
     },
     "conformer_0.5b": {
-      "final_loss": 4.878987789154053,
+      "final_loss": 1.9094,
+      "steps": 38,
+      "elapsed_sec": 532.0,
       "params": 580181072
     }
   }
