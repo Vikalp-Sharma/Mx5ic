@@ -1,10 +1,28 @@
 # Mx5ic v2 — On-Device Neural Audio Studio & Apple Liquid Glass DSP
 
-[![Version](https://img.shields.io/badge/Version-v2.0.0-cyan.svg)](#quickstart--installation)
-[![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)
-[![Platforms](https://img.shields.io/badge/Platform-Linux%20%7C%20Android-green.svg)](#platform-support)
-[![Engine](https://img.shields.io/badge/Audio%20Thread-Zero--Alloc%20RT-orange.svg)](#architecture-overview)
-[![AI Suite](https://img.shields.io/badge/AI%20Suite-0.58B%20Conformer%20%2B%20MLP-purple.svg)](#deep-neural-reasoning-suite)
+[![Version](https://img.shields.io/badge/Version-v2.0.0-cyan?style=for-the-badge)](#quickstart--installation)
+[![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red?style=for-the-badge)](LICENSE)
+[![Platforms](https://img.shields.io/badge/Platform-Linux%20%7C%20Android-green?style=for-the-badge)](#platform-support)
+[![Engine](https://img.shields.io/badge/Audio%20Thread-Zero--Alloc%20RT-orange?style=for-the-badge)](#architecture-overview)
+[![AI Suite](https://img.shields.io/badge/AI%20Suite-0.58B%20Conformer%20%2B%20MLP-purple?style=for-the-badge)](#deep-neural-reasoning-suite)
+
+<div align="center">
+
+[TL;DR](#tldr) • [What's New in v2](#whats-new-in-v2) • [Architecture](#architecture-overview) • [Neural Suite](#deep-neural-reasoning-suite) • [Quickstart](#quickstart--installation) • [Docs](#project-documentation) • [License](#license)
+
+</div>
+
+---
+
+## TL;DR
+
+**Mx5ic v2** pairs a **zero-allocation real-time Rust DSP core** with a trained **On-Device Neural Reasoning Engine** and an **Apple Liquid Glass OpenGL 3.3 studio** for live PipeWire/Android adaptive noise cancellation, mains de-hum, parametric EQ, and binaural 3D spatialization.
+
+- **Real-time safe audio path**: 6-band Complementary Spectral Wiener ANC (`Off` / `-12 dB` / `-22 dB` / `-32 dB`), selective `50/60/100/120 Hz` mains notches, 8-band EQ, dialogue formant boost, virtual bass harmonics, and `-1.00 dBTP` brickwall limiter.
+- **Embedded Neural Reasoning**: 1,024-frame lock-free analysis window drives 16 perceptual features through an offline MLP (`90.14%` peak scene accuracy) with live 4-step Chain-of-Thought policy traces.
+- **Runs everywhere**: Ships `.deb`, portable tarball, `mx5ic-enhance` CLI, PipeWire Bluetooth sink helpers, and Android companion (`android/`).
+
+---
 
 **Mx5ic v2** is a 100% offline, real-time AI audio mastering, spectral noise cancellation, and binaural 3D spatial DSP ecosystem for **Linux (`amd64` / `x86_64` / Portable)** and **Android (API 29–34)**.
 
