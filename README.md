@@ -1,7 +1,7 @@
 # Mx5ic v2 — On-Device Neural Audio Studio & Apple Liquid Glass DSP
 
 [![Version](https://img.shields.io/badge/Version-v2.0.0-cyan.svg)](#quickstart--installation)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg)](LICENSE)
 [![Platforms](https://img.shields.io/badge/Platform-Linux%20%7C%20Android-green.svg)](#platform-support)
 [![Engine](https://img.shields.io/badge/Audio%20Thread-Zero--Alloc%20RT-orange.svg)](#architecture-overview)
 [![AI Suite](https://img.shields.io/badge/AI%20Suite-0.58B%20Conformer%20%2B%20MLP-purple.svg)](#deep-neural-reasoning-suite)
@@ -115,3 +115,11 @@ adb install -r dist/Mx5ic.apk
 - [`CHANGELOG.md`](CHANGELOG.md): Full v0.2.0 and v0.1.0 release notes.
 - [`PLATFORM_COMPATIBILITY.md`](PLATFORM_COMPATIBILITY.md): Linux distribution and Android API support.
 - [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md): Transparent technical constraints and workarounds.
+
+---
+
+## License
+
+Copyright (c) 2026 Vikalp Sharma. All rights reserved.
+
+This repository is proprietary source code published for viewing only. No permission is granted to copy, modify, redistribute, sublicense, or create derivative works from any file in this repository without explicit prior written permission from the copyright holder. External crates referenced in `Cargo.toml` remain subject to their respective upstream licenses. See [LICENSE](LICENSE) for full terms.
